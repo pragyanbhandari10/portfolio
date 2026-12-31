@@ -19,6 +19,10 @@ $('h1').append(names.shift(),el('br',''),names.join(' '),el('span','.'))
 document.title=p.name+' | Cybersecurity & Data Science'
 $('#intro').textContent=p.intro
 const logos={
+  'Tableau Public':[[12,12,4.5],[12,2.8,2.6],[12,21.2,2.6],[2.8,12,2.6],[21.2,12,2.6],[5.5,5.5,3],[18.5,5.5,3],[5.5,18.5,3],[18.5,18.5,3]].map(([x,y,r])=>{
+    const w=r/4
+    return 'M'+(x-w)+' '+(y-r)+'h'+(2*w)+'v'+(r-w)+'h'+(r-w)+'v'+(2*w)+'h-'+(r-w)+'v'+(r-w)+'h-'+(2*w)+'v-'+(r-w)+'h-'+(r-w)+'v-'+(2*w)+'h'+(r-w)+'Z'
+  }).join(''),
   GitHub:'M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.4 10.4 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z',
   LinkedIn:'M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2ZM5 9H8V19H5ZM6.5 4.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 1 0 0-3.5ZM10 9H13V10.4C14.6 7.8 19.3 8 19.3 13V19H16.3V13.5C16.3 10.8 13 10.9 13 13.5V19H10Z'
 }
@@ -48,6 +52,15 @@ function art(key){
   box.innerHTML='<svg viewBox="-180 -90 360 180" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true"><g opacity=".24" stroke-width=".65">'+waves+'</g><circle r="64" fill="#0c1927" stroke-opacity=".55"/><circle r="73" stroke-dasharray="2 6" opacity=".7"/><path stroke-linejoin="round" stroke-linecap="round" stroke-width="3" d="'+icons[key]+'"/></svg>'
   return box
 }
+function preview(item){
+  if(!item.preview)return art(item.art)
+  const frame=el('span','','chartPreview')
+  const image=document.createElement('img')
+  image.alt=''
+  image.src='public/'+item.preview
+  frame.append(image)
+  return frame
+}
 function render(category){
   $('.cards').replaceChildren()
   for(const item of p.projects){
@@ -57,13 +70,13 @@ function render(category){
     const tags=el('span','','tags')
     tags.append(...item.tools.map(t=>el('span',t,'tag')))
     copy.append(title,el('span',item.description,'desc'),tags)
-    card.append(art(item.art),copy)
+    card.append(preview(item),copy)
     card.onclick=()=>{
       const content=$('#detail div')
       const heading=el('h2',item.title)
       heading.id='projectName'
       content.replaceChildren(el('small',item.category),heading,el('p',item.details))
-      if(item.url)content.append(link('View code on GitHub ↗',item.url))
+      if(item.url)content.append(link(item.category==='Tableau'?'View on Tableau Public ↗':'View code on GitHub ↗',item.url))
       $('#detail').showModal()
     }
     $('.cards').append(card)
