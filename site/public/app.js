@@ -15,7 +15,6 @@ function link(title,url){
   return a
 }
 const names=p.name.split(' ')
-$('#initials').textContent=names.map(n=>n[0]).join('').slice(0,2)
 $('h1').append(names.shift(),el('br',''),names.join(' '),el('span','.'))
 document.title=p.name+' | Cybersecurity & Data Science'
 $('#intro').textContent=p.intro

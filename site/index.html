@@ -6,7 +6,34 @@
 <link rel="stylesheet" href="public/style.css"><script defer src="public/data.js"></script><script defer src="public/app.js"></script>
 </head><body id="home" data-static>
 <header><div class="wrap bar">
-<a class="logo" href="#home" aria-label="Home"><span>&lt;</span><b id="initials">PB</b><span>/&gt;</span></a>
+<a class="logo" href="#home" aria-label="Pragyan Bhandari home">
+  <svg viewBox="0 0 68 44" width="68" height="44" aria-hidden="true" shape-rendering="crispEdges">
+    <defs>
+      <path id="block-p" fill-rule="evenodd" d="M0 0H24V4H28V20H24V24H8V36H0Z M8 8V16H20V8Z"/>
+      <path id="block-b" fill-rule="evenodd" d="M0 0H24V4H28V16H24V20H28V32H24V36H0Z M8 8V16H20V8Z M8 20V28H20V20Z"/>
+      <linearGradient id="ice" x2="0" y2="1">
+        <stop stop-color="#f1ffff"/><stop offset="1" stop-color="#9dc9dd"/>
+      </linearGradient>
+      <linearGradient id="mint" x2="0" y2="1">
+        <stop stop-color="#93ffe2"/><stop offset="1" stop-color="#21dfad"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(2 2)">
+      <use href="#block-p" x="4" y="4" fill="#30516b"/>
+      <use href="#block-p" x="4" fill="#618ca5"/>
+      <use href="#block-p" fill="url(#ice)"/>
+      <path fill="#79adc7" opacity=".6" d="M4 4h4v4H4zM16 0h4v4h-4zM0 24h4v4H0zM20 16h4v4h-4z"/>
+      <path fill="#efffff" opacity=".65" d="M8 16h4v4H8zM0 28h4v4H0zM24 8h4v4h-4z"/>
+    </g>
+    <g transform="translate(34 2)">
+      <use href="#block-b" x="4" y="4" fill="#07594e"/>
+      <use href="#block-b" x="4" fill="#149880"/>
+      <use href="#block-b" fill="url(#mint)"/>
+      <path fill="#13b299" opacity=".6" d="M0 8h4v4H0zM12 4h4v4h-4zM20 20h4v4h-4zM8 32h4v4H8zM24 28h4v4h-4z"/>
+      <path fill="#d7fff6" opacity=".55" d="M4 0h4v4H4zM20 8h4v4h-4zM4 24h4v4H4zM16 28h4v4h-4z"/>
+    </g>
+  </svg>
+</a>
 <nav><a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#notebook">Notebook</a></nav>
 <button class="outline contact">Get in touch <i>↗</i></button>
 </div></header>
