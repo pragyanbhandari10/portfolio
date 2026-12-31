@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="72" height="72" viewBox="0 0 72 72">
+  <title>PB</title>
+  <radialGradient id="halo">
+    <stop stop-color="#16443f"/>
+    <stop offset="1" stop-color="#080e17"/>
+  </radialGradient>
+  <rect width="72" height="72" rx="13" fill="url(#halo)"/>
+  <g transform="translate(2 14)" shape-rendering="crispEdges">
+    <defs>
+      <path id="block-p" fill-rule="evenodd" d="M0 0H24V4H28V20H24V24H8V36H0Z M8 8V16H20V8Z"/>
+      <path id="block-b" fill-rule="evenodd" d="M0 0H24V4H28V16H24V20H28V32H24V36H0Z M8 8V16H20V8Z M8 20V28H20V20Z"/>
+      <linearGradient id="ice" x2="0" y2="1">
+        <stop stop-color="#f1ffff"/><stop offset="1" stop-color="#9dc9dd"/>
+      </linearGradient>
+      <linearGradient id="mint" x2="0" y2="1">
+        <stop stop-color="#93ffe2"/><stop offset="1" stop-color="#21dfad"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(2 2)">
+      <use xlink:href="#block-p" x="4" y="4" fill="#30516b"/>
+      <use xlink:href="#block-p" x="4" fill="#618ca5"/>
+      <use xlink:href="#block-p" fill="url(#ice)"/>
+      <path fill="#79adc7" opacity=".6" d="M4 4h4v4H4zM16 0h4v4h-4zM0 24h4v4H0zM20 16h4v4h-4z"/>
+      <path fill="#efffff" opacity=".65" d="M8 16h4v4H8zM0 28h4v4H0zM24 8h4v4h-4z"/>
+    </g>
+    <g transform="translate(34 2)">
+      <use xlink:href="#block-b" x="4" y="4" fill="#07594e"/>
+      <use xlink:href="#block-b" x="4" fill="#149880"/>
+      <use xlink:href="#block-b" fill="url(#mint)"/>
+      <path fill="#13b299" opacity=".6" d="M0 8h4v4H0zM12 4h4v4h-4zM20 20h4v4h-4zM8 32h4v4H8zM24 28h4v4h-4z"/>
+      <path fill="#d7fff6" opacity=".55" d="M4 0h4v4H4zM20 8h4v4h-4zM4 24h4v4H4zM16 28h4v4h-4z"/>
+    </g>
+  </g>
+</svg>
